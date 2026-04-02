@@ -1,4 +1,5 @@
-import { Smartphone, Bell, MapPin, Camera, Vote, Users } from "lucide-react";
+import { Smartphone, Bell, MapPin, Camera, Megaphone, Users } from "lucide-react";
+import { Vote } from "lucide-react";
 
 const features = [
   {
@@ -22,7 +23,7 @@ const features = [
     desc: "Browse a complete directory of government officials in your state and across Nigeria with contact information.",
   },
   {
-    icon: Vote,
+    icon: Smartphone,
     title: "Propose & Vote",
     desc: "Submit proposals for community development and vote on priorities — contributing directly to governance decisions.",
   },
@@ -32,8 +33,6 @@ const features = [
     desc: "Share videos, photos, and detailed comments — just like any social app — but directed at driving government action.",
   },
 ];
-
-import { Megaphone } from "lucide-react";
 
 const FeaturesSection = () => {
   return (
