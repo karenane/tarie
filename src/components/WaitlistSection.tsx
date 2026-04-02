@@ -1,14 +1,46 @@
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 const WaitlistSection = () => {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
+    if (!email.trim()) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      // Insert into Supabase
+      const { error: dbError } = await supabase
+        .from("waitlist_submissions")
+        .insert({ email: email.trim() });
+
+      if (dbError) {
+        if (dbError.code === "23505") {
+          setError("This email is already on the waitlist!");
+          setLoading(false);
+          return;
+        }
+        throw dbError;
+      }
+
+      // Send notification email via edge function
+      await supabase.functions.invoke("send-waitlist-email", {
+        body: { email: email.trim() },
+      });
+
       setSubmitted(true);
       setEmail("");
+    } catch (err: any) {
+      console.error("Waitlist error:", err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -41,11 +73,15 @@ const WaitlistSection = () => {
               />
               <button
                 type="submit"
-                className="rounded-lg bg-gold px-8 py-3.5 text-base font-bold text-accent-foreground hover:opacity-90 transition-opacity shrink-0"
+                disabled={loading}
+                className="rounded-lg bg-gold px-8 py-3.5 text-base font-bold text-accent-foreground hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
               >
-                Join Waitlist
+                {loading ? "Submitting..." : "Join Waitlist"}
               </button>
             </form>
+          )}
+          {error && (
+            <p className="text-red-300 mt-3 text-sm">{error}</p>
           )}
         </div>
       </div>
