@@ -5,7 +5,6 @@ import UserGroupSection from "@/components/UserGroupSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import FAQSection from "@/components/FAQSection";
 import WaitlistSection from "@/components/WaitlistSection";
-import DataProtectionBanner from "@/components/DataProtectionBanner";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -16,9 +15,8 @@ const Index = () => {
       <AboutSection />
       <UserGroupSection />
       <FeaturesSection />
-      <WaitlistSection />
-      <DataProtectionBanner />
       <FAQSection />
+      <WaitlistSection />
       <Footer />
     </div>
   );
