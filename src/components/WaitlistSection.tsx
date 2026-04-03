@@ -17,7 +17,7 @@ const WaitlistSection = () => {
 
     try {
       const { error: dbError } = await supabase
-        .from("waitlist_submissions")
+       .from("Waitlist")
         .insert({ email: email.trim() });
 
       if (dbError) {
