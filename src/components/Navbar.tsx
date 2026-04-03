@@ -1,33 +1,43 @@
 import { useState } from "react";
-import logo from "@/assets/tarie-logo.png";
+import { Link } from "react-router-dom";
+import logo from "@/assets/tarie-logo-new.svg";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { label: "About", href: "#about" },
-    { label: "For Citizens", href: "#citizens" },
-    { label: "For Officials", href: "#officials" },
-    { label: "App Features", href: "#features" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#contact" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "For Citizens", href: "/#citizens" },
+    { label: "For Officials", href: "/#officials" },
+    { label: "FAQ", href: "/#faq" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-8">
-        <a href="#" className="flex items-center gap-2">
-          <img src={logo} alt="Tarie" className="h-8" />
-        </a>
+        <Link to="/" className="flex items-center gap-2">
+          <img src={logo} alt="Tarie" className="h-10" />
+        </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
-              {l.label}
-            </a>
-          ))}
-          <a href="#waitlist" className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:bg-forest-dark transition-colors">
+        <div className="hidden md:flex items-center gap-7">
+          {links.map((l) =>
+            l.href.startsWith("/") && !l.href.includes("#") ? (
+              <Link key={l.href} to={l.href} className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
+                {l.label}
+              </Link>
+            ) : (
+              <a key={l.href} href={l.href} className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
+                {l.label}
+              </a>
+            )
+          )}
+          <Link to="/volunteer" className="inline-flex items-center justify-center rounded-lg border-2 border-primary px-4 py-1.5 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+            Volunteer
+          </Link>
+          <a href="/#waitlist" className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:bg-forest-dark transition-colors">
             Join Waitlist
           </a>
         </div>
@@ -43,12 +53,21 @@ const Navbar = () => {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden bg-background border-b border-border px-4 pb-4">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-3 text-sm font-medium text-foreground/70 hover:text-primary border-b border-border/50">
-              {l.label}
-            </a>
-          ))}
-          <a href="#waitlist" onClick={() => setOpen(false)} className="mt-3 block text-center rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">
+          {links.map((l) =>
+            l.href.startsWith("/") && !l.href.includes("#") ? (
+              <Link key={l.href} to={l.href} onClick={() => setOpen(false)} className="block py-3 text-sm font-medium text-foreground/70 hover:text-primary border-b border-border/50">
+                {l.label}
+              </Link>
+            ) : (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-3 text-sm font-medium text-foreground/70 hover:text-primary border-b border-border/50">
+                {l.label}
+              </a>
+            )
+          )}
+          <Link to="/volunteer" onClick={() => setOpen(false)} className="mt-3 block text-center rounded-lg border-2 border-primary px-5 py-2.5 text-sm font-bold text-primary">
+            Volunteer
+          </Link>
+          <a href="/#waitlist" onClick={() => setOpen(false)} className="mt-2 block text-center rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">
             Join Waitlist
           </a>
         </div>
