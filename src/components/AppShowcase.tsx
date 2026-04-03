@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import appScreen1 from "@/assets/app-screen-1.png";
-import appScreen2 from "@/assets/app-screen-2.png";
-import appScreen3 from "@/assets/app-screen-3.png";
-import appScreen4 from "@/assets/app-screen-4.png";
+// import appScreen1 from "@/assets/app-screen-1.png";
+// import appScreen1 from "@/assets/app-screen-1.png";
+// import appScreen1 from "@/assets/app-screen-1.png";
+// import appScreen1 from "@/assets/app-screen-1.png";
 
 const screens = [
   { img: appScreen1, label: "Report Issues & Propose Priorities" },
