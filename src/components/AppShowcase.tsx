@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-// import appScreen1 from "@/assets/app-screen-1.png";
-// import appScreen1 from "@/assets/app-screen-1.png";
-// import appScreen1 from "@/assets/app-screen-1.png";
-// import appScreen1 from "@/assets/app-screen-1.png";
+import appScreen1 from "@/assets/Announcement.png";
+import appScreen2 from "@/assets/Know your leaders.png";
+import appScreen3 from "@/assets/Propose.png";
+import appScreen4 from "@/assets/Splash screen.png";
 
 const screens = [
-  { img: appScreen1, label: "Report Issues & Propose Priorities" },
+  { img: appScreen1, label: "Announcement" },
   { img: appScreen2, label: "Know Your Leaders" },
   { img: appScreen3, label: "Community Proposals & Voting" },
   { img: appScreen4, label: "Splash Screen" },
