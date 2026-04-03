@@ -1,5 +1,4 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -7,13 +6,15 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
+const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { email } = await req.json();
+    const { email, type, name } = await req.json();
 
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return new Response(
@@ -27,23 +28,39 @@ serve(async (req) => {
       throw new Error("RESEND_API_KEY is not configured");
     }
 
-    // Send notification email to admin
-    const resendRes = await fetch("https://api.resend.com/emails", {
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) {
+      throw new Error("LOVABLE_API_KEY is not configured");
+    }
+
+    const isVolunteer = type === "volunteer";
+    const subject = isVolunteer
+      ? "New Tarie Volunteer Signup"
+      : "New Tarie Waitlist Submission";
+
+    const html = isVolunteer
+      ? `<h2>New Volunteer Signup</h2>
+         <p>A new volunteer has joined Tarie:</p>
+         <p><strong>Name:</strong> ${name || "N/A"}</p>
+         <p><strong>Email:</strong> ${email}</p>
+         <p><strong>Date:</strong> ${new Date().toISOString()}</p>`
+      : `<h2>New Waitlist Signup</h2>
+         <p>A new user has joined the Tarie app waitlist:</p>
+         <p><strong>Email:</strong> ${email}</p>
+         <p><strong>Date:</strong> ${new Date().toISOString()}</p>`;
+
+    const resendRes = await fetch(`${GATEWAY_URL}/emails`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${RESEND_API_KEY}`,
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "X-Connection-Api-Key": RESEND_API_KEY,
       },
       body: JSON.stringify({
-        from: "Tarie Waitlist <onboarding@resend.dev>",
+        from: "Tarie <onboarding@resend.dev>",
         to: ["karenaiyakoregha@gmail.com"],
-        subject: "New Tarie Waitlist Submission",
-        html: `
-          <h2>New Waitlist Signup</h2>
-          <p>A new user has joined the Tarie waitlist:</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Date:</strong> ${new Date().toISOString()}</p>
-        `,
+        subject,
+        html,
       }),
     });
 
